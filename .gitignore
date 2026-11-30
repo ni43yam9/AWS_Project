@@ -34,6 +34,8 @@ ENV/
 *.sqlite3
 *.db
 alembic/versions/*.pyc
+vector_store.pkl
+ai_microservice/vector_store.pkl
 
 # IDE / Editor files
 .vscode/
@@ -53,7 +55,20 @@ logs/
 *.log
 .temp/
 .cache/
+.pytest_cache/
+.coverage
+htmlcov/
+tests/reports/
 
 # Media and Uploads
 media/
 backend/media/
+local_storage/
+
+# AWS & CDK
+.aws/
+cdk.out/
+infra/cdk.out/
+*.pem
+*.key
+credentials

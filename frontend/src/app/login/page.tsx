@@ -167,11 +167,7 @@ export default function LoginPage() {
             </div>
             
             
-            {process.env.NODE_ENV !== 'production' && (
-              <div className="mt-4 text-[10px] text-[#9DAFAD] font-medium leading-relaxed bg-[#1A292C]/50 rounded-lg p-2.5 text-center border border-[#304347]/30">
-                Demo: Admin (<span className="font-semibold text-[#3C9D91]">26000000</span>) | Inv. (<span className="font-semibold text-[#3C9D91]">26010001</span>) | Pass: <span className="font-semibold text-[#3C9D91]">gov123</span>
-              </div>
-            )}
+
           </div>
         </div>
       </motion.div>

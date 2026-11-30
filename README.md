@@ -48,10 +48,14 @@ start.bat
 \\\
 This will spawn three terminal windows running the Frontend (3000), Backend (8000), and AI Engine (8001).
 
-## Demo Accounts
-The system is seeded with fictional data for demonstration purposes. Use any of the following credentials to log in:
-* **Admin:** \26000000\ / \gov123\
-* **Investigator:** \26010001\ / \gov123\
+## Demo Accounts & Authentication
+The system uses strict Role-Based Access Control (RBAC). In development environments (`ENV=local` or `SEED_DEMO_DATA=true`), demo accounts may be initialized using the password specified in `DEMO_USER_PASSWORD` in your `.env` file. No default or shared credentials are ever shipped or exposed in production environments.
+
+* **Super Admin:** Role `SUPER_ADMIN` (e.g. employee ID `EMP001`)
+* **Investigating Officer:** Role `INVESTIGATING_OFFICER` (e.g. employee ID `EMP002`)
+* **Forensic Officer:** Role `FORENSIC_OFFICER` (e.g. employee ID `EMP003`)
+* **Legal Officer:** Role `LEGAL_OFFICER` (e.g. employee ID `EMP004`)
+* **Auditor:** Role `AUDITOR` (e.g. employee ID `EMP005`)
 
 ## Team Notes
-Please ensure no mock/dummy files remain in the root directory before pushing to production. Sample evidence files for testing uploads can be found in the \docs/\ folder.
+Please ensure no mock/dummy files remain in the root directory before pushing to production. All evidence data in testing must be synthetic. Sample synthetic test data generators can be found in the `tools/` folder.

@@ -1,5 +1,6 @@
 import hashlib
 import os
+import secrets
 import uuid
 from django.conf import settings
 from rest_framework import viewsets, permissions, status
@@ -50,7 +51,7 @@ class UserViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         validated_data = serializer.validated_data
-        password = validated_data.pop('password', 'gov123')
+        password = validated_data.pop('password', None) or secrets.token_urlsafe(16)
         
         department = validated_data.get('department')
         if department and department.department_code:
